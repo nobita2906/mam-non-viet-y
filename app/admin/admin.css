@@ -9,9 +9,12 @@ a { color: var(--c-pri); }
 .adm-mu { color: var(--c-mu); font-size: 13px; }
 .adm-field { display: block; margin: 14px 0; }
 .adm-field span { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+/* iPhone: Safari không cho nút và ô nhập dùng font của trang, phải ép thừa hưởng */
+button, input, select, textarea { font-family: inherit; font-size: inherit; line-height: inherit; color: inherit; }
+button, .adm-btn { -webkit-appearance: none; appearance: none; }
 input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--c-bd); border-radius: 10px; font: inherit; background: #fff; }
 textarea { min-height: 90px; }
-.adm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 0; background: var(--c-pri); color: #fff; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 14px; }
+.adm-btn { font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 0; background: var(--c-pri); color: #fff; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 14px; }
 .adm-btn:disabled { opacity: .6; cursor: wait; }
 .adm-btn.ghost { background: #fff; color: var(--c-tx); border: 1px solid var(--c-bd); }
 .adm-btn.block { width: 100%; }
@@ -49,3 +52,5 @@ table.adm-table { border-collapse: collapse; width: 100%; min-width: 860px; }
   .adm-dl { grid-template-columns: 1fr; }
   .adm-dl dt { margin-top: 6px; }
 }
+/* Ô nhập từ 16px trở lên để iPhone không tự phóng to khi bấm vào */
+@media (max-width: 700px) { input, select, textarea { font-size: 16px; } }
