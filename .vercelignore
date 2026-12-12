@@ -1,0 +1,8 @@
+# Không tải lên Vercel: dữ liệu máy, bản build cũ, bí mật
+.data
+.next
+node_modules
+.env*
+!.env.example
+.vscode
+tsconfig.tsbuildinfo
