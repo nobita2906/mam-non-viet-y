@@ -307,7 +307,14 @@ Mỗi bước chỉ được đánh dấu xong khi đủ 4 điều:
 | B10 | `feat/b10-kiem-thu` | Người review code, Người soát thực tế |
 | B11 | không code mới | Phương Nam, Đức Minh |
 
-Trạng thái: B1 đang chờ anh Đăng duyệt. Các bước B2 đến B11 chưa bắt đầu.
+Trạng thái (cập nhật 12/12/2026):
+- [x] B1: anh Đăng đã duyệt kế hoạch (commit `c79c1ab`).
+- [x] B2 bản 1 (chạy trên máy): B2.1 đến B2.5 và B2.7 đạt. Review Đạt (`acb7436`), demo kèm admin demo (`0992ae1`), thử thật 12/12 bước đạt trên máy tính và iPhone 13 giả lập.
+  - [ ] B2.6 báo đăng ký qua Zalo: anh Đăng chốt kênh Zalo, làm sau cùng; hiện chỉ ghi log.
+  - [ ] B2.8 thử trên điện thoại thật qua LAN và kiểm thông báo về (sau khi có Zalo).
+  - [ ] B2.9 xin anh Đăng duyệt deploy Preview rồi Production.
+  - Việc nhỏ không chặn, chuyển sau: ngày giờ trong CSV đọc nhầm trên Excel en-US, font nút quản trị trên iPhone, trang 404 tiếng Anh, chữ kỹ thuật trong chi tiết đơn, chưa báo đơn trùng, ảnh đầu trang chủ không hợp mầm non, 1 ảnh Unsplash 404.
+- [ ] B3 đến B11 chưa bắt đầu.
 
 ### B2. Ưu tiên số 1: đăng ký không bị mất (làm trước mọi thứ)
 
