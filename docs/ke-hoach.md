@@ -296,7 +296,7 @@ Mỗi bước chỉ được đánh dấu xong khi đủ 4 điều:
 
 | Bước | Nhánh | Người làm chính |
 |---|---|---|
-| B2 | `feat/b2-luu-dang-ky` | Đức Minh, Khánh Vy |
+| B2 | `feat/b2-dang-ky` | Đức Minh, Khánh Vy |
 | B3 | `feat/b3-noi-dung-seed` | Đức Minh, Thùy Linh |
 | B4 | `feat/b4-trang-cong-khai` | Thùy Linh, Khánh Vy |
 | B5 | `feat/b5-quan-tri-khoi` | Khánh Vy, Đức Minh |
