@@ -32,6 +32,12 @@ const publicCsp = [
   "object-src 'none'",
 ].join("; ");
 
+/**
+ * Bản xem thử (preview) trên Vercel: chặn Google lập chỉ mục mọi trang. Vercel chỉ tự gắn noindex cho
+ * link deploy tự sinh, còn alias như mam-non-viet-y-xem-thu.vercel.app thì không. Production không bị ảnh hưởng.
+ */
+const isVercelNonProd = !!process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production";
+
 const nextConfig: NextConfig = {
   // Chỉ dev: cho điện thoại trong LAN tải tài nguyên dev, vd DEV_ALLOWED_ORIGINS=192.168.1.99
   allowedDevOrigins: process.env.DEV_ALLOWED_ORIGINS?.split(",").map((s) => s.trim()).filter(Boolean),
@@ -50,6 +56,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Content-Type-Options", value: "nosniff" },
+          ...(isVercelNonProd ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
         ],
       },
       {
