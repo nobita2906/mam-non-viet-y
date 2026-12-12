@@ -33,6 +33,8 @@ const publicCsp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Chỉ dev: cho điện thoại trong LAN tải tài nguyên dev, vd DEV_ALLOWED_ORIGINS=192.168.1.99
+  allowedDevOrigins: process.env.DEV_ALLOWED_ORIGINS?.split(",").map((s) => s.trim()).filter(Boolean),
   // B2: giữ nguyên trang tĩnh public/index.html, chưa dựng trang công khai bằng React.
   async rewrites() {
     return { beforeFiles: [{ source: "/", destination: "/index.html" }], afterFiles: [], fallback: [] };
