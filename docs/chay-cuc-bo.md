@@ -27,3 +27,17 @@ Dùng DB riêng `.data/pglite-demo` để không lẫn dữ liệu test. Mật k
 Điện thoại không vào được: Windows Firewall đang chặn Node. Mở PowerShell quyền admin:
 `New-NetFirewallRule -DisplayName "MNVY demo 3107" -Direction Inbound -Protocol TCP -LocalPort 3107 -Action Allow -Profile Private`
 và đặt mạng Wi-Fi là Private. Xong demo thì xoá: `Remove-NetFirewallRule -DisplayName "MNVY demo 3107"`.
+
+Các lệnh trên là cú pháp bash (Git Bash). Trên PowerShell đặt biến bằng `$env:` trước rồi mới chạy lệnh:
+```powershell
+$env:PGLITE_DIR="./.data/pglite-demo"; pnpm db:setup
+$env:DEMO_ADMIN_PASSWORD="<mật khẩu từ 16 ký tự>"; pnpm demo:seed; Remove-Item Env:DEMO_ADMIN_PASSWORD
+$env:DEV_INSECURE_COOKIE="1"; $env:DEV_ALLOWED_ORIGINS="192.168.1.99"; $env:NEXT_PUBLIC_SITE_URL="http://192.168.1.99:3107"; pnpm dev -H 0.0.0.0 -p 3107
+```
+
+## Bản xem thử trên Vercel (Preview)
+
+- Dự án Vercel `mam-non-viet-y`, DB Neon gói Free (`free_v3`, không cần thẻ), vùng Singapore, chỉ nối môi trường Preview.
+- Biến môi trường Preview đặt trên Vercel (không có trong git): `DATABASE_URL` và các biến `PG*`/`POSTGRES_*` do Neon tự thêm, `IP_HASH_SALT`, `NOTIFY_CHANNEL=log`, `NEXT_PUBLIC_SITE_URL`.
+- Migrate và nạp dữ liệu demo: `vercel env pull <file tạm ngoài repo> --environment=preview`, lấy `DATABASE_URL_UNPOOLED`, rồi chạy `pnpm db:migrate` và `pnpm demo:seed` với `DATABASE_URL` đó. Xoá file tạm sau khi chạy.
+- Deploy: `vercel deploy` (không có `--prod`), rồi `vercel alias set <url-deploy> mam-non-viet-y-xem-thu.vercel.app`.
