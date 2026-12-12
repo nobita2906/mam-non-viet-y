@@ -140,46 +140,79 @@ document.addEventListener('DOMContentLoaded', function () {
   const modalParentName = document.getElementById('modal-parent-name');
   const modalPhone = document.getElementById('modal-phone');
 
+  // Câu báo khi lỗi mạng: lấy hotline đang hiện trên trang (không viết cứng số).
+  function hotlineText() {
+    const tel = document.querySelector('a[href^="tel:"]');
+    const num = tel ? tel.getAttribute('href').replace('tel:', '') : '';
+    return num ? ' ' + num : '';
+  }
+
+  // Ghi lại nguồn truy cập (utm_*) để trường biết phụ huynh đến từ đâu.
+  function sourceInfo() {
+    const src = { page: location.pathname };
+    if (document.referrer) src.referrer = document.referrer;
+    const params = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(k => {
+      const v = params.get(k);
+      if (v) src[k] = v;
+    });
+    return src;
+  }
+
   leadForms.forEach(form => {
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
       const formData = new FormData(form);
       const name = formData.get('HoVaTen')?.toString().trim();
-      const age = formData.get('DoTuoi')?.toString().trim();
-      const campus = formData.get('CoSoQuanTam')?.toString();
-      const program = formData.get('ChuongTrinh')?.toString();
       const phone = formData.get('SoDienThoai')?.toString().trim();
-      const email = formData.get('Email')?.toString().trim() || 'Chưa cung cấp';
 
       if (!name || !phone) {
         alert('Phụ huynh vui lòng nhập đầy đủ Họ Tên và Số Điện Thoại để trường liên hệ tư vấn ạ!');
         return;
       }
 
-      // Save to localStorage
-      const leads = JSON.parse(localStorage.getItem('viety_leads') || '[]');
-      const newLead = {
-        name,
-        age,
-        campus,
-        program,
-        phone,
-        email,
-        createdAt: new Date().toLocaleString('vi-VN'),
-      };
-      leads.push(newLead);
-      localStorage.setItem('viety_leads', JSON.stringify(leads));
+      const payload = Object.fromEntries(formData.entries());
+      const consent = form.closest('#dang-ky')?.querySelector('.border-t');
+      if (consent) payload.consentText = consent.textContent.trim().replace(/\s+/g, ' ');
+      payload.source = sourceInfo();
 
-      // Show success modal
-      if (modalParentName) modalParentName.textContent = name;
-      if (modalPhone) modalPhone.textContent = phone;
-      if (successModal) {
-        successModal.classList.remove('hidden');
-        successModal.classList.add('flex');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        if (submitBtn.disabled) return;
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.7';
       }
 
-      form.reset();
+      try {
+        const res = await fetch('/api/registrations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          alert(data.error || ('Hệ thống đang bận, phụ huynh vui lòng thử lại hoặc gọi hotline' + hotlineText() + ' để được tư vấn ngay ạ!'));
+          return;
+        }
+
+        // Show success modal
+        if (modalParentName) modalParentName.textContent = name;
+        if (modalPhone) modalPhone.textContent = phone;
+        if (successModal) {
+          successModal.classList.remove('hidden');
+          successModal.classList.add('flex');
+        }
+
+        form.reset();
+      } catch (err) {
+        alert('Chưa gửi được do lỗi kết nối mạng. Phụ huynh vui lòng thử lại hoặc gọi hotline' + hotlineText() + ' để được tư vấn ngay ạ!');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '';
+        }
+      }
     });
   });
 

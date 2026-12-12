@@ -1,0 +1,51 @@
+/* Giao diện quản trị tối giản cho B2. Khánh Vy hoàn thiện giao diện ở B5. */
+:root { --c-pri: #ea580c; --c-bd: #e2e8f0; --c-tx: #0f172a; --c-mu: #64748b; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--c-tx); background: #f8fafc; font-size: 15px; }
+a { color: var(--c-pri); }
+.adm-center { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.adm-card { background: #fff; border: 1px solid var(--c-bd); border-radius: 16px; padding: 24px; width: 100%; max-width: 420px; box-shadow: 0 8px 24px rgba(15,23,42,.06); }
+.adm-card h1 { margin: 0 0 4px; font-size: 22px; }
+.adm-mu { color: var(--c-mu); font-size: 13px; }
+.adm-field { display: block; margin: 14px 0; }
+.adm-field span { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--c-bd); border-radius: 10px; font: inherit; background: #fff; }
+textarea { min-height: 90px; }
+.adm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: 0; background: var(--c-pri); color: #fff; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 14px; }
+.adm-btn:disabled { opacity: .6; cursor: wait; }
+.adm-btn.ghost { background: #fff; color: var(--c-tx); border: 1px solid var(--c-bd); }
+.adm-btn.block { width: 100%; }
+.adm-err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+.adm-ok { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+.adm-warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; padding: 10px 12px; border-radius: 10px; font-size: 14px; margin-bottom: 12px; }
+.adm-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--c-bd); position: sticky; top: 0; z-index: 5; }
+.adm-top b { font-size: 16px; }
+.adm-top nav { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.adm-main { padding: 16px; max-width: 1280px; margin: 0 auto; }
+.adm-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.adm-head h1 { margin: 0; font-size: 22px; }
+.adm-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.adm-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--c-bd); border-radius: 12px; }
+table.adm-table { border-collapse: collapse; width: 100%; min-width: 860px; }
+.adm-table th, .adm-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--c-bd); vertical-align: top; font-size: 14px; }
+.adm-table th { background: #f1f5f9; font-size: 13px; color: var(--c-mu); }
+.adm-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #f1f5f9; }
+.adm-badge.new { background: #ffedd5; color: #9a3412; }
+.adm-badge.err { background: #fee2e2; color: #b91c1c; }
+.adm-pager { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; align-items: center; }
+.adm-grid2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .adm-grid2 { grid-template-columns: 1fr 1fr; } }
+.adm-panel { background: #fff; border: 1px solid var(--c-bd); border-radius: 12px; padding: 16px; }
+.adm-dl { display: grid; grid-template-columns: 140px 1fr; gap: 8px 12px; margin: 0; }
+.adm-dl dt { color: var(--c-mu); font-size: 13px; }
+.adm-dl dd { margin: 0; word-break: break-word; }
+/* Điện thoại: bảng thành thẻ */
+@media (max-width: 700px) {
+  table.adm-table { min-width: 0; }
+  .adm-table thead { display: none; }
+  .adm-table tr { display: block; border-bottom: 1px solid var(--c-bd); padding: 8px 0; }
+  .adm-table td { display: flex; gap: 8px; border: 0; padding: 4px 12px; }
+  .adm-table td::before { content: attr(data-l); min-width: 92px; color: var(--c-mu); font-size: 12px; }
+  .adm-dl { grid-template-columns: 1fr; }
+  .adm-dl dt { margin-top: 6px; }
+}

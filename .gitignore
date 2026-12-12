@@ -4,3 +4,14 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Bí mật và dữ liệu máy
+.env
+.env*.local
+.data/
